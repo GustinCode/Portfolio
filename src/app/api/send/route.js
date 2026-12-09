@@ -1,61 +1,96 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-const fromEmail = process.env.FROM_EMAIL;
+const EMAIL_REGEX = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
-export async function POST(req, res) {
-    const { email, subject, message } = await req.json();
-    console.log(email, subject, message);
+function escapeHtml(value) {
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
 
-    if (!email.match(
-        /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
-    )) {
-        return NextResponse.error()
+export async function POST(req) {
+    const apiKey = process.env.RESEND_API_KEY;
+    const recipientEmail = process.env.CONTACT_EMAIL || process.env.FROM_EMAIL;
+    const senderAddress = process.env.RESEND_FROM_ADDRESS || "Portfolio Contact <onboarding@resend.dev>";
+
+    if (!apiKey || !recipientEmail) {
+        return NextResponse.json(
+            { error: "Email service is not configured." },
+            { status: 500 }
+        );
     }
 
+    let body;
     try {
-        const data = await resend.emails.send(
-            {
-                from: "Gustavo Henrique <Contact@gustincode.tech>",
-                to: email,
-                bcc: fromEmail,
-                subject: "Obrigado por entrar em contato!",
-                react: (
-                    <>
-                        <div style={{ fontFamily: "Arial, sans-serif", fontSize: "16px", color: "#333" }}>
-                            <p>Olá,</p>
-                            <p>Recebemos sua mensagem com o seguinte assunto:</p>
-                            <h2 style={{ color: "#007bff" }}>{subject}</h2>
-                            <p>{message}</p>
-                            <p>
-                                Agradeço pelo seu contato. Estou revisando suas perguntas e retornarei com as informações em breve.
-                            </p>
-                            <p>Se houver algo mais que deseje adicionar ou esclarecer, sinta-se à vontade para responder este e-mail.</p>
-                            <br />
-                            <p>
-                                Atenciosamente,<br />
-                                <strong>Gustavo Henrique</strong><br />
-                                Desenvolvedor Front-end<br />
-                                <a href="mailto:contato@gustincode.tech">contato@gustincode.tech</a><br />
-                                <a href="https://gustincode.tech">gustincode.tech</a>
-                            </p>
-                            <hr style={{ margin: "24px 0", borderColor: "#eee" }} />
-                            <p style={{ fontSize: "12px", color: "#888" }}>
-                                Você está recebendo este e-mail porque entrou em contato através do site <a href="https://gustincode.tech">gustincode.tech</a>.
-                            </p>
-                        </div>
-                    </>
+        body = await req.json();
+    } catch {
+        return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
+    }
 
-                ),
-            }
+    // Silently drop automated bot submissions that fill the hidden honeypot field
+    if (body?.website) {
+        return NextResponse.json({ status: "sent" });
+    }
 
-        );
-        return NextResponse.json(data);
-    } catch (error) {
-        rconsole.error("Erro ao enviar e-mail:", error);
+    const email = (body?.email || "").trim();
+    const subject = (body?.subject || "").trim();
+    const message = (body?.message || "").trim();
+
+    if (
+        !EMAIL_REGEX.test(email) ||
+        !subject ||
+        !message ||
+        subject.length > 150 ||
+        message.length > 4000
+    ) {
         return NextResponse.json(
-            { error: "Erro interno ao tentar enviar o e-mail." },
+            { error: "Please provide a valid email, subject (<=150 chars), and message (<=4000 chars)." },
+            { status: 400 }
+        );
+    }
+
+    const safeEmail = escapeHtml(email);
+    const safeSubject = escapeHtml(subject);
+    const safeMessage = escapeHtml(message);
+
+    const resend = new Resend(apiKey);
+
+    try {
+        const { data, error } = await resend.emails.send({
+            from: senderAddress,
+            to: [recipientEmail],
+            reply_to: email,
+            subject: `[Portfolio] ${subject}`,
+            text: `New Portfolio Contact Message\n\nFrom: ${email}\nSubject: ${subject}\n\n${message}`,
+            html: `
+                <div style="font-family: Arial, sans-serif; font-size: 15px; color: #18181b; line-height: 1.6;">
+                    <h2 style="color: #0891b2; margin-bottom: 8px;">New Portfolio Contact Message</h2>
+                    <p style="margin: 4px 0;"><strong>From:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
+                    <p style="margin: 4px 0 16px;"><strong>Subject:</strong> ${safeSubject}</p>
+                    <div style="background-color: #f4f4f5; border-radius: 8px; padding: 16px; white-space: pre-wrap;">${safeMessage}</div>
+                    <hr style="margin: 24px 0; border-color: #e4e4e7;" />
+                    <p style="font-size: 12px; color: #71717a;">Hit <strong>Reply</strong> in your email client to respond directly to ${safeEmail}.</p>
+                </div>
+            `,
+        });
+
+        if (error) {
+            console.error("Resend API error:", error);
+            return NextResponse.json(
+                { error: "Failed to deliver email via Resend." },
+                { status: 502 }
+            );
+        }
+
+        return NextResponse.json({ id: data?.id, status: "sent" });
+    } catch (error) {
+        console.error("Unexpected error sending email:", error);
+        return NextResponse.json(
+            { error: "Internal error while trying to send email." },
             { status: 500 }
         );
     }

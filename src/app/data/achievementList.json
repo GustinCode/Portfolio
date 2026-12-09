@@ -1,20 +1,20 @@
 [
     {
         "metric": "Projects",
-        "value": "2",
-        "postfix": "",
+        "value": "8",
+        "postfix": "+",
         "prefix": ""
     },
     {
         "metric": "Years",
         "value": "3",
-        "postfix": "",
+        "postfix": "+",
         "prefix": ""
     },
     {
         "metric": "Certificates",
-        "value": "2",
-        "postfix": "",
+        "value": "7",
+        "postfix": "+",
         "prefix": ""
     }
 ]

@@ -1,0 +1,86 @@
+[
+    {
+        "id": 1,
+        "title": "AI Viral Video Pipeline — TTS, Whisper & Remotion",
+        "description": "Deterministic Python & React/Remotion CLI pipeline that turns text topics into broadcast-ready short videos with local neural PT-BR narration (Piper TTS), word-level captions (Faster-Whisper), Manim diagrams, and FFmpeg auto-ducking.",
+        "status": "Completed",
+        "created_at": "2026-12-03",
+        "image": "/images/projects/template_project_image.jpeg",
+        "tag": [
+            "All",
+            "Pipelines"
+        ],
+        "stack": [
+            "Python",
+            "Remotion",
+            "Faster-Whisper",
+            "Piper TTS",
+            "Manim",
+            "FFmpeg"
+        ],
+        "github": "https://github.com/GustinCode/ai_video_editor",
+        "preview": "#"
+    },
+    {
+        "id": 2,
+        "title": "Help-AI — Multi-Agent Orchestrator & Telegram Bridge",
+        "description": "Personal multi-agent system with isolated bounded memory, streaming Telegram bot bridge, Google Calendar & Trello integrations, and automated security guardrails tested against prompt injection.",
+        "status": "Completed",
+        "created_at": "2026-12-01",
+        "image": "/images/projects/template_project_image.jpeg",
+        "tag": [
+            "All",
+            "Agents"
+        ],
+        "stack": [
+            "Python",
+            "Multi-Agent",
+            "Telegram Bot API",
+            "Google Calendar",
+            "AppSec Guardrails"
+        ],
+        "github": "#",
+        "preview": "#"
+    },
+    {
+        "id": 3,
+        "title": "Marketing Crew AI — Meta Graph API & Telegram Alerts",
+        "description": "Multi-agent automation built with CrewAI and Python for scheduling Instagram Business & Facebook Page posts, generating technical copy, and monitoring comments with real-time Telegram notifications.",
+        "status": "Completed",
+        "created_at": "2026-11-17",
+        "image": "/images/projects/template_project_image.jpeg",
+        "tag": [
+            "All",
+            "Agents"
+        ],
+        "stack": [
+            "Python",
+            "CrewAI",
+            "LiteLLM",
+            "Meta Graph API",
+            "Telegram API"
+        ],
+        "github": "#",
+        "preview": "#"
+    },
+    {
+        "id": 4,
+        "title": "AI Chatbot — Flutter & Python NLP API",
+        "description": "Cross-platform Flutter chatbot integrated with a Python Flask REST API powered by NLTK natural language processing, developed for a 4th-semester AI university presentation.",
+        "status": "Completed",
+        "created_at": "2023-12-07",
+        "image": "/images/projects/SentBotApp.png",
+        "tag": [
+            "All",
+            "NLP"
+        ],
+        "stack": [
+            "Flutter",
+            "Python",
+            "Flask",
+            "NLTK"
+        ],
+        "github": "https://github.com/GustinCode/machine-learning",
+        "preview": "https://machine-learning-livid.vercel.app"
+    }
+]

@@ -3,17 +3,26 @@ import { motion } from "framer-motion"
 
 const variants = {
     default: { width: 0 },
-    active: { width: "calc(100% - 0.75rem)" }
+    active: { width: "100%" }
 }
 
 const TabButton = ({ active, selectTab, children }) => {
-    const buttonClasses = active ? "text-white" : "text-gray-500"
+    const buttonClasses = active ? "text-white" : "text-zinc-500 hover:text-zinc-300"
     return (
-        <button onClick={selectTab}>
-            <p className={`mr-4 font-semibold hover:text-white ${buttonClasses}`}>
+        <button
+            type="button"
+            onClick={selectTab}
+            className="mr-6 pb-1 text-left focus:outline-none"
+        >
+            <span className={`text-sm font-medium tracking-wide transition-colors ${buttonClasses}`}>
                 {children}
-            </p>
-            <motion.div animate={active ? "active" : "default"} variants={variants} className='h-1 bg-primary mt-2 mr-3'> </motion.div>
+            </span>
+            <motion.div
+                animate={active ? "active" : "default"}
+                variants={variants}
+                transition={{ duration: 0.2 }}
+                className='h-0.5 bg-primary mt-1.5 rounded-full'
+            />
         </button>
     )
 }

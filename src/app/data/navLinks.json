@@ -8,6 +8,10 @@
         "path": "#projects"
     },
     {
+        "title": "AI",
+        "path": "#ai"
+    },
+    {
         "title": "Contact",
         "path": "#contact"
     }

@@ -1,7 +1,7 @@
 "use client"
 import React, { useState, useRef } from 'react'
 import ProjectCard from './ProjectCard'
-import projectData from "../data/projectData"
+import projectData from "../data/projectData.json"
 import ProjectTag from './ProjectTag'
 import { motion, useInView } from "framer-motion"
 
@@ -10,43 +10,80 @@ const ProjectSection = () => {
     const ref = useRef(null)
     const isInView = useInView(ref, { once: true })
 
+    if (!Array.isArray(projectData) || projectData.length === 0) {
+        return null;
+    }
+
+    const availableTags = [
+        "All",
+        ...new Set(
+            projectData
+                .flatMap((project) => project.tag || [])
+                .filter((item) => item && item !== "All")
+        )
+    ];
+
     const handleTagChange = (newTag) => {
         setTag(newTag);
     }
 
-    const filteredProjects = projectData.filter((project) => project.tag.includes(tag));
+    const filteredProjects = projectData.filter((project) =>
+        tag === "All" ? true : (project.tag || []).includes(tag)
+    );
 
-    const returnVariants = {
-        initial: { y: 50, opacity: 0 },
-        animate: { y: 0, opacity: 1 },
-        duration: { duration: 3 }
+    const cardVariants = {
+        initial: { y: 24, opacity: 0 },
+        animate: { y: 0, opacity: 1 }
     }
 
     return (
-        <section id='projects' >
-            <h2 className='text-center text-4xl font-bold  text-white mt-4 mb-8 md:mb-12'>
-                My projects
-            </h2>
-            <div className='text-white flex flex-row justify-center items-center gap-2 py-6'>
-                <ProjectTag onClick={handleTagChange} name="All" isSelected={tag === "All"} />
-                <ProjectTag onClick={handleTagChange} name="Web" isSelected={tag === "Web"} />
-                <ProjectTag onClick={handleTagChange} name="HTML" isSelected={tag === "HTML"} />
+        <section id='projects'>
+            <div className='text-center mb-8'>
+                <span className='text-xs font-semibold uppercase tracking-widest text-primary block mb-2'>
+                    Selected Work
+                </span>
+                <h2 className='text-3xl sm:text-4xl font-bold text-white tracking-tight'>
+                    Projects
+                </h2>
+                <p className='text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto mt-2.5'>
+                    Production SaaS applications, full-stack architectures, and offline-first mobile apps.
+                </p>
             </div>
-            <ul ref={ref} className='grid md:grid-cols-2 gap-8 md:gap-12'>{filteredProjects.map((project, index) => (
-                <motion.li key={index} variants={returnVariants} initial="initial" animate={isInView ? "animate" : "initial"} transtition={{ duration: 0.4, delay: index * 0.2 }}>
-                    <ProjectCard
-                        key={project.id}
-                        title={project.title}
-                        description={project.description}
-                        imgUrl={project.image}
-                        tags={project.tags}
-                        gitUrl={project.github}
-                        previewUrl={project.preview}
-                    />
-                </motion.li>
-            ))}
+
+            {availableTags.length > 1 && (
+                <div className='flex flex-row flex-wrap justify-center items-center gap-2 pb-8'>
+                    {availableTags.map((tagName) => (
+                        <ProjectTag
+                            key={tagName}
+                            onClick={handleTagChange}
+                            name={tagName}
+                            isSelected={tag === tagName}
+                        />
+                    ))}
+                </div>
+            )}
+
+            <ul ref={ref} className='grid md:grid-cols-2 gap-6 lg:gap-8'>
+                {filteredProjects.map((project, index) => (
+                    <motion.li
+                        key={project.id ?? index}
+                        variants={cardVariants}
+                        initial="initial"
+                        animate={isInView ? "animate" : "initial"}
+                        transition={{ duration: 0.35, delay: index * 0.1 }}
+                    >
+                        <ProjectCard
+                            title={project.title}
+                            description={project.description}
+                            imgUrl={project.image}
+                            stack={project.stack}
+                            gitUrl={project.github}
+                            previewUrl={project.preview}
+                        />
+                    </motion.li>
+                ))}
             </ul>
-        </section >
+        </section>
     )
 }
 

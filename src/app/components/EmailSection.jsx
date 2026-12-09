@@ -2,120 +2,169 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { TypeAnimation } from 'react-type-animation';
+import { CheckCircleIcon, ExclamationCircleIcon, PaperAirplaneIcon } from '@heroicons/react/24/outline'
 
 const EmailSection = () => {
-  const [emailSubmitted, setEmailSubmitted] = useState(false);
+  const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    const endpoint = "/api/send"
-
-    const data = {
-      email: e.target.email.value,
-      subject: e.target.subject.value,
-      message: e.target.message.value
-    }
-
-    const options = {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data)
-    };
+    e.preventDefault();
+    setStatus('submitting');
 
     try {
-      const response = await fetch(endpoint, options);
-      // see the information of the content of the object
-      // const resData = await response.json();
-      // console.log(resData);
+      const response = await fetch("/api/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, subject, message, website })
+      });
 
-      if (response.status === 200) {
-        console.log("Email sent successfully.");
-        setEmailSubmitted(true);
+      if (response.ok) {
+        setStatus('success');
+        setEmail('');
         setSubject('');
         setMessage('');
+      } else {
+        setStatus('error');
       }
     } catch (error) {
       console.error("Error during fetch:", error);
+      setStatus('error');
     }
+  };
 
-  }
   return (
-    <section id='contact' className='grid md:grid-cols-2 md:my-12 my-12 py-24 gap-4'>
-      <div className='bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary opacity-60 to-transparent rounded-full h-80 w-80 z-0  blur-lg absolute botton-0 -left-4 transform -translate-x-1/2 -translate-1/2'></div>
-      <div className='z-10'><h5 className='text-xl font-bold text-white my-2'> {"Let's Connect!"} </h5>
-        <p className='text-[#adb7be] mb-4 max-w-md'>
-          {" "}
-          Thank you for considering reaching out to me.
-          Whether you want an contract me, a job opportunities, or simply want to connect.
-          <br />
-          Fell free to send an message in this forms or my social networks.
-          <br />
-          I will contact you as soon as possible!.
-          <br />
-          You can also find me on social networks bellow.
-        </p>
-        <div className='socials flex flex-row gap-2 '>
-          <Link href="https://www.github.com/Gustincode" target='_blank'>
-            <Image src="/images/github-reversed.png" alt='Github Icon' height={30} width={30} />
-          </Link>
-          <Link href="https://www.linkedin.com/in/gustavohenrique-dev/" target='_blank'>
-            <Image src="/images/linkedin-reversed.png" alt='Linkedin Icon' height={30} width={30} />
-          </Link>
+    <section id='contact' className='pt-12 border-t border-white/10'>
+      <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start'>
+        <div className='lg:col-span-5'>
+          <span className='text-xs font-semibold uppercase tracking-widest text-primary block mb-2'>
+            Contact
+          </span>
+          <h2 className='text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4'>
+            {"Let's Connect"}
+          </h2>
+          <p className='text-zinc-400 text-sm sm:text-base leading-relaxed mb-6 max-w-md'>
+            Looking for a developer for a new project, a software opportunity, or just want to exchange ideas? Feel free to reach out through the form or connect on my social profiles below.
+          </p>
+
+          <div className='flex items-center gap-3'>
+            <Link
+              href="https://github.com/GustinCode"
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label="GitHub profile"
+              className='flex items-center gap-2.5 rounded-xl border border-white/10 bg-zinc-900/60 px-4 py-2.5 text-sm text-zinc-300 hover:text-white hover:border-white/25 transition-colors'
+            >
+              <Image src="/images/github-reversed.png" alt='GitHub icon' height={20} width={20} />
+              <span>GitHub</span>
+            </Link>
+            <Link
+              href="https://www.linkedin.com/in/gustavohenrique-dev/"
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label="LinkedIn profile"
+              className='flex items-center gap-2.5 rounded-xl border border-white/10 bg-zinc-900/60 px-4 py-2.5 text-sm text-zinc-300 hover:text-white hover:border-white/25 transition-colors'
+            >
+              <Image src="/images/linkedin-reversed.png" alt='LinkedIn icon' height={20} width={20} />
+              <span>LinkedIn</span>
+            </Link>
+          </div>
         </div>
-      </div>
-      {/* working in progress  */}
-      <div>
-        {/* remove this ⬇️ */}
-        {/* remove this ⬆️ and remove this ⬇️"block blur-lg pointer-events-none user-select-none" and remove onCopy={(e) => e.preventDefault()} when done */}
-        <form className=' flex-col ' onSubmit={handleSubmit} >
-          <div className='mb-6 z-10'> {/*add later z-10 */}
-            <label htmlFor="email" className='text-white block mb-2 text-sm font-medium'>Your Email</label>
-            <input name='email' type='email' id='email' required
-              className='bg-[#18191e] border border-[#33353f] placeholder-[#9ca2a9] text-gray-100 text-sm rounded-lg block w-full p-2.5'
-              placeholder='Your-email@example.com' />
-            <label htmlFor="subject" className='text-white block m-2 text-sm font-medium'>Subject</label>
-            <input name='subject'
-              type='text'
-              id='subject'
-              required
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              className='bg-[#18191e] border border-[#33353f] placeholder-[#9ca2a9] text-gray-100 text-sm rounded-lg block w-full p-2.5'
-              placeholder='Topic of Interest' />
-            <label htmlFor="message" className='text-white block m-2 text-sm font-medium'>Message Me</label>
-            <textarea name='message'
-              id='message'
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className='bg-[#18191e] border border-[#33353f] placeholder-[#9ca2a9] text-gray-100 text-sm rounded-lg block w-full p-2.5' placeholder="Hi, Gustavo. I'd like to talk about..." />
+
+        <div className='lg:col-span-7'>
+          <form
+            className='rounded-2xl border border-white/10 bg-zinc-900/40 p-6 sm:p-8 space-y-5'
+            onSubmit={handleSubmit}
+          >
+            {/* Anti-spam honeypot field (hidden from human visitors) */}
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
+            <div>
+              <label htmlFor="email" className='text-zinc-300 block mb-2 text-xs font-medium uppercase tracking-wider'>
+                Your Email
+              </label>
+              <input
+                name='email'
+                type='email'
+                id='email'
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className='bg-zinc-950/90 border border-white/10 focus:border-primary/60 focus:outline-none placeholder-zinc-600 text-zinc-100 text-sm rounded-xl block w-full px-3.5 py-2.5 transition-colors'
+                placeholder='you@example.com'
+              />
+            </div>
+
+            <div>
+              <label htmlFor="subject" className='text-zinc-300 block mb-2 text-xs font-medium uppercase tracking-wider'>
+                Subject
+              </label>
+              <input
+                name='subject'
+                type='text'
+                id='subject'
+                required
+                maxLength={150}
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                className='bg-zinc-950/90 border border-white/10 focus:border-primary/60 focus:outline-none placeholder-zinc-600 text-zinc-100 text-sm rounded-xl block w-full px-3.5 py-2.5 transition-colors'
+                placeholder='Opportunity or project inquiry'
+              />
+            </div>
+
+            <div>
+              <label htmlFor="message" className='text-zinc-300 block mb-2 text-xs font-medium uppercase tracking-wider'>
+                Message
+              </label>
+              <textarea
+                name='message'
+                id='message'
+                rows={4}
+                required
+                maxLength={4000}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className='bg-zinc-950/90 border border-white/10 focus:border-primary/60 focus:outline-none placeholder-zinc-600 text-zinc-100 text-sm rounded-xl block w-full px-3.5 py-2.5 transition-colors resize-y'
+                placeholder="Hi Gustavo, I'd like to talk about..."
+              />
+            </div>
+
             <button
               type='submit'
-              className='bg-primary hover:bg-secondary-500 text-white font-medium p-2.5 px-5 rounded-lg w-full mt-3'>Send Mensage</button>
-          </div>
-          {
-            emailSubmitted && (
-              <span className='text-base lg:text-lg'>
-                <TypeAnimation
-                  cursor={false}
-                  sequence={[
-                    'Email sucessifully send!',
-                    7000,
-                    "Email sucessifully send! Check your inbox!",
-                  ]}
-                  wrapper="span"
-                  style={{ fontSize: "0.75 rem", color: "#1e40af" }}
-                  speed={3}
-                  repeat={0}
-                />
-              </span>
-            )
-          }
-        </form>
-      </div>
+              disabled={status === 'submitting'}
+              className='inline-flex items-center justify-center gap-2 bg-white hover:bg-zinc-200 disabled:opacity-60 disabled:cursor-not-allowed text-zinc-950 font-medium text-sm py-3 px-6 rounded-xl w-full transition-colors'
+            >
+              <span>{status === 'submitting' ? 'Sending...' : 'Send Message'}</span>
+              <PaperAirplaneIcon className='h-4 w-4' />
+            </button>
 
+            {status === 'success' && (
+              <div className='flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300'>
+                <CheckCircleIcon className='h-5 w-5 shrink-0' />
+                <span>{"Message sent successfully! I'll get back to you soon."}</span>
+              </div>
+            )}
+
+            {status === 'error' && (
+              <div className='flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300'>
+                <ExclamationCircleIcon className='h-5 w-5 shrink-0' />
+                <span>Could not send message right now. Please try again or reach out via LinkedIn.</span>
+              </div>
+            )}
+          </form>
+        </div>
+      </div>
     </section>
   )
 }

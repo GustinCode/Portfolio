@@ -1,21 +1,27 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import React from 'react'
 
 const Footer = () => {
+    const currentYear = new Date().getFullYear();
+
     return (
-        <footer className='footer border border-t-[#33353f] border-l-transparent border-r-transparent'>
-            <div className="container p-12 flex justify-between">
-                <div className='rounded-full bg-white'>
+        <footer className='border-t border-white/10 bg-[#08080a]'>
+            <div className="container mx-auto max-w-6xl px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <Link href="/" className='flex items-center gap-2.5 opacity-85 hover:opacity-100 transition-opacity'>
                     <Image
-                        src="..\images\logo.svg"
-                        alt="logo.svg"
-                        className='flex justify-center'
-                        height={60}
-                        width={60}
+                        src="/images/reversed-logo.svg"
+                        alt="Gustavo Henrique logo"
+                        height={32}
+                        width={32}
                     />
-                    {/* <span className='text-white text-xl flex justify-center mt-4 font-bold'>GH</span> */}
-                </div>
-                <p className='text-slate-400'>All right reserded</p>
+                    <span className='text-sm font-medium text-zinc-300'>
+                        Gustavo Henrique
+                    </span>
+                </Link>
+                <p className='text-xs text-zinc-500'>
+                    © {currentYear} Gustavo Henrique. All rights reserved.
+                </p>
             </div>
         </footer>
     )

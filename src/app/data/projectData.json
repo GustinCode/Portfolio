@@ -1,49 +1,85 @@
 [
     {
         "id": 1,
-        "title": "simple HTML site",
-        "description": "A simple HTML site with interactive elements",
+        "title": "Listodo — Freemium Study & Focus SaaS",
+        "description": "Production PWA & study dashboard featuring a customizable Pomodoro timer, Web Audio ambient sound mixer, subject task manager, offline support, and Stripe subscription billing.",
         "status": "Completed",
-        "created_at": "2023-03-27",
-        "image": "/images/projects/UXLoginPage.png",
+        "created_at": "2026-12-08",
+        "image": "/images/projects/template_project_image.jpeg",
         "tag": [
             "All",
-            "Web",
-            "HTML"
+            "Web"
         ],
-        "github": "https://github.com/GustinCode/web-page",
-        "preview": "https://gustincode.github.io/web-page/"
+        "stack": [
+            "React 19",
+            "Vite",
+            "Supabase",
+            "Stripe",
+            "PWA"
+        ],
+        "github": "#",
+        "preview": "https://listodo.online"
     },
     {
         "id": 2,
-        "title": "Chat-bot made with flutter",
-        "description": "An Chat-bot made with Flutter interacting with an api powered by python flask, processed by natural language processor (NTLK), for a 4° semester presentation",
+        "title": "Workspaces, Notes & Tasks — Full-Stack MVP",
+        "description": "Layered full-stack productivity platform built with Express 5, MongoDB, Zod, React, and Docker Compose, featuring hybrid Markdown file persistence, an add-on module system, and automated Vitest/Supertest suites.",
         "status": "Completed",
-        "created_at": "2023-12-07",
-        "image": "/images/projects/SentBotApp.png",
+        "created_at": "2026-11-28",
+        "image": "/images/projects/template_project_image.jpeg",
         "tag": [
             "All",
-            "Web",
-            "Flutter",
-            "AI"
+            "Web"
         ],
-        "github": "https://github.com/GustinCode/machine-learning",
+        "stack": [
+            "Node.js",
+            "Express 5",
+            "MongoDB",
+            "React",
+            "Docker",
+            "Vitest"
+        ],
+        "github": "https://github.com/GustinCode/note",
         "preview": "#"
     },
     {
         "id": 3,
-        "title": "financial web-application dashboard",
-        "description": "A modern web application designed to help users manage their personal finances effectively. With a comprehensive financial dashboard that allows users to track income, expenses, and budgets in real-time.",
+        "title": "Financial Tracker — Offline-First Flutter App",
+        "description": "Android personal finance application built with Flutter, Provider state management, local NoSQL storage (Hive), and Material Design 3 for real-time balance and categorized transaction tracking.",
+        "status": "Completed",
+        "created_at": "2026-07-23",
+        "image": "/images/projects/template_project_image.jpeg",
+        "tag": [
+            "All",
+            "Mobile"
+        ],
+        "stack": [
+            "Flutter",
+            "Dart",
+            "Provider",
+            "Hive NoSQL",
+            "Material 3"
+        ],
+        "github": "https://github.com/GustinCode/financial-tracker",
+        "preview": "#"
+    },
+    {
+        "id": 4,
+        "title": "Financial Web-Application Dashboard",
+        "description": "Modern web application designed to help users manage personal finances effectively through a real-time dashboard for tracking income, expenses, and budgets.",
         "status": "currently working",
         "created_at": "2025-06-08",
         "image": "/images/projects/financialApp.png",
         "tag": [
             "All",
+            "Web"
+        ],
+        "stack": [
             "Web",
             "SQL",
-            "DASHBOARD"
+            "Dashboard"
         ],
-        "github": "https://github.com/GustinCode/grow-wealth-online",
-        "preview": "grow-wealth-online.lovable.app"
+        "github": "#",
+        "preview": "https://grow-wealth-online.lovable.app"
     }
 ]

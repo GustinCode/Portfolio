@@ -3,43 +3,36 @@ import React from 'react'
 import achievementList from "../data/achievementList";
 import dynamic from "next/dynamic";
 
-const AnimatedNumbers = dynamic(() => { return import("react-animated-numbers") }, { ssr: false })
+const AnimatedNumbers = dynamic(() => import("react-animated-numbers"), { ssr: false })
 
 const AchievementSection = () => {
     return (
-        <div className='py-8 px-8 xl:gap-16 sm:py-16 xl:px-16'>
-            <div className="border-[#33353f] container border rounded-md py-8 px-9 flex flex-row items-center justify-between ">
-
-                {
-                    achievementList.map((achievement, index) => {
-                        return (
-                            <div key={index} className='flex flex-col items-center justify-center mx-3'>
-                                <h2 className='text-white text-4xl font-bold flex flex-row'>
-                                    {achievement.prefix}
-                                    <AnimatedNumbers
-                                        includeComma
-                                        animateToNumber={parseInt(achievement.value)}
-                                        locale="en-US"
-                                        className="text-white text-4xl font-bold"
-                                        config={(_, index) => {
-                                            return {
-                                                mass: 1,
-                                                friction: 100,
-                                                tension: 140 * (index + 1)
-                                            }
-                                        }}
-                                    />
-                                    {achievement.postfix}
-                                </h2>
-                                <p className='text-gray-400 text-base'>{achievement.metric}  </p>
-                            </div>
-                        );
-
-                    }
-                    )
-                }
+        <section aria-label="Key metrics">
+            <div className="rounded-2xl border border-white/10 bg-zinc-900/40 backdrop-blur-sm grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+                {achievementList.map((achievement, index) => (
+                    <div key={index} className='flex flex-col items-center justify-center py-6 px-6'>
+                        <div className='text-white text-3xl sm:text-4xl font-bold tracking-tight flex items-center'>
+                            {achievement.prefix}
+                            <AnimatedNumbers
+                                includeComma
+                                animateToNumber={parseInt(achievement.value, 10)}
+                                locale="en-US"
+                                className="text-white text-3xl sm:text-4xl font-bold"
+                                configs={(_, idx) => ({
+                                    mass: 1,
+                                    friction: 100,
+                                    tensions: 140 * (idx + 1)
+                                })}
+                            />
+                            {achievement.postfix}
+                        </div>
+                        <p className='text-zinc-400 text-xs uppercase tracking-widest mt-1.5 font-medium'>
+                            {achievement.metric}
+                        </p>
+                    </div>
+                ))}
             </div>
-        </div>
+        </section>
     )
 }
 

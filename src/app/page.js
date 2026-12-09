@@ -4,23 +4,23 @@ import { Analytics } from "@vercel/analytics/react"
 import Navbar from './components/Navbar'
 import AboutSection from './components/AboutSection.jsx'
 import ProjectSection from './components/ProjectSection'
+import AISection from './components/AISection'
 import EmailSection from './components/EmailSection'
 import Footer from './components/Footer'
 import AchievementSection from './components/AchievementSection'
 
 export default function Home() {
   return (
-
-    <main className="flex min-h-screen flex-col bg-black " >
-      {/* if you want to add a section with a diferent color [#070707] */}
+    <main className="flex min-h-screen flex-col bg-[#08080a] text-zinc-100">
       <SpeedInsights />
       <Analytics />
       <Navbar />
-      <div className="container mt-20 mx-auto px-12 py-4 mb-8">
+      <div className="container max-w-6xl mx-auto px-6 sm:px-8 pt-28 pb-16 space-y-24">
         <HeroSection />
         <AchievementSection />
         <AboutSection />
         <ProjectSection />
+        <AISection />
         <EmailSection />
       </div>
       <Footer />

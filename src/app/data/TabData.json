@@ -3,31 +3,91 @@
         "title": "Skills",
         "id": "skills",
         "content": [
-            "Python",
-            "Node.js",
-            "Express",
-            "SQL",
-            "Javascript",
-            "Next.js",
-            "Flutter",
-            "React"
+            { "name": "Python", "icon": "python" },
+            { "name": "TypeScript", "icon": "typescript" },
+            { "name": "JavaScript", "icon": "javascript" },
+            { "name": "React", "icon": "react" },
+            { "name": "Next.js", "icon": "nextjs" },
+            { "name": "Tailwind CSS", "icon": "tailwindcss" },
+            { "name": "Node.js & Express", "icon": "nodejs" },
+            { "name": "Flask & REST APIs", "icon": "flask" },
+            { "name": "Flutter & Dart", "icon": "flutter" },
+            { "name": "AI Agents & CrewAI", "icon": "ai-agents" },
+            { "name": "Whisper, TTS & NLP", "icon": "nlp" },
+            { "name": "Remotion & FFmpeg", "icon": "video-pipeline" },
+            { "name": "MongoDB & Hive", "icon": "mongodb" },
+            { "name": "SQL & Supabase", "icon": "supabase" },
+            { "name": "Stripe & Webhooks", "icon": "stripe" },
+            { "name": "Docker", "icon": "docker" },
+            { "name": "Vitest & AppSec", "icon": "vitest" },
+            { "name": "Solidity", "icon": "solidity" }
         ]
     },
     {
         "title": "Education",
         "id": "education",
         "content": [
-            "Unisal University, Campinas - System developer analyst | 2022-",
-            "Dio - Fundamentos de IA | 2024-",
-            "Dio - Python back-end | 2024-"
+            {
+                "title": "Software Engineering",
+                "institution": "Anhanguera — Campinas",
+                "badge": "Bachelor's Degree"
+            },
+            {
+                "title": "Blockchain Developer with Solidity",
+                "institution": "Binance & DIO",
+                "badge": "Bootcamp"
+            },
+            {
+                "title": "AI Fundamentals",
+                "institution": "DIO",
+                "badge": "Bootcamp"
+            },
+            {
+                "title": "Python Back-End Development",
+                "institution": "DIO",
+                "badge": "Bootcamp"
+            }
         ]
     },
     {
         "title": "Certifications",
         "id": "certifications",
         "content": [
-            "Algorithms and programming logic",
-            "Code versioning with Git Github"
+            {
+                "title": "Blockchain Developer with Solidity",
+                "issuer": "Binance & DIO",
+                "category": "Web3 & Solidity"
+            },
+            {
+                "title": "Introdução à Inteligência Artificial",
+                "issuer": "DIO",
+                "category": "AI"
+            },
+            {
+                "title": "Act Commands - Seu ChatGPT como Assistente Virtual",
+                "issuer": "DIO",
+                "category": "Prompt Engineering"
+            },
+            {
+                "title": "Conhecendo a Linguagem de Programação Python",
+                "issuer": "DIO",
+                "category": "Python"
+            },
+            {
+                "title": "Criando o Seu Primeiro Token do Zero nos Padrões Web3 (Solana)",
+                "issuer": "DIO",
+                "category": "Solana / Web3"
+            },
+            {
+                "title": "Algorithms & Programming Logic",
+                "issuer": "DIO",
+                "category": "Computer Science"
+            },
+            {
+                "title": "Version Control with Git & GitHub",
+                "issuer": "DIO",
+                "category": "Git & DevOps"
+            }
         ]
     }
 ]

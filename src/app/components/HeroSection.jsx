@@ -3,75 +3,82 @@ import React from 'react'
 import Image from 'next/image'
 import { TypeAnimation } from 'react-type-animation';
 import { motion } from "framer-motion"
-import Link from 'next/link';
+import { ArrowDownTrayIcon, ArrowRightIcon } from '@heroicons/react/24/outline'
 
-//studing for import a imageCard which moves in the direction of mouse position, but not working yet.
 const HeroSection = () => {
     return (
-        <section className=' mt-2'>
-            {/* separando o texto da imagem */}
+        <section className='pt-4 sm:pt-8'>
             <motion.div
-                initial={{ opacity: 0, y: -50 }}
-                animate={{ opacity: 1, y: -10 }}
-                transition={{ duration: 1 }}
-                className="grid grid-cols-1 sm:grid-cols-12">
-                {/* separando 7/12 da tela para guardar o texto com as informações em dispositivos grandes */}
-                {/* footnote: if the comp text is larger than 2 paraghraphs use text-left insted of text-center */}
-                <div className="col-span-8 place-self-center text-center sm:text-left justify-self-start">
-                    <h1 className="text-white mb-4 text-4xl sm:text-5xl lg:text-7xl lg:leading-normal font-extrabold">
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+            >
+                <div className="lg:col-span-7 text-center lg:text-left">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/70 px-3.5 py-1.5 text-xs font-medium text-zinc-300 mb-6">
+                        <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+                        Available for software & AI opportunities
+                    </div>
 
-                        <span className='text-transparent bg-clip-text bg-gradient-to-l  from-primary from-30% to-secondary-700 '>
+                    <h1 className="text-white mb-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+                        <span className='text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-primary'>
                             Gustavo Henrique
                         </span>
-                        <br />
-                        {"A "}
-                        <TypeAnimation
-                            sequence={[
-                                // Same substring at the start will only be typed out once, initially
-                                'Front-end Developer',
-                                3000, // wait 1s before replacing "Mice" with "Hamsters"
-                                // Not yet to be review, just an sneak pick
-                                // 'Back-end Developer',
-                                // 1500,
-                                // 'Student of AI',
-                                // 3000,
-                                'University Student',
-                                1000
-                            ]}
-                            wrapper="span"
-                            speed={10}
-                            repeat={Infinity}
-                        />
-                        {/* test */}
+                        <span className="block text-2xl sm:text-3xl lg:text-4xl font-medium text-zinc-400 mt-2 min-h-[2.5rem]">
+                            <TypeAnimation
+                                sequence={[
+                                    'Full-Stack Developer',
+                                    2800,
+                                    'AI & Automation Developer',
+                                    2800,
+                                    'Mobile & Web Builder',
+                                    2400
+                                ]}
+                                wrapper="span"
+                                speed={40}
+                                repeat={Infinity}
+                            />
+                        </span>
                     </h1>
-                    <p className="text-gray-200 text-base sm:text-lg lg:text-xl mb-6">
-                        Cristian, Front-end Developer and a aspirant to become a future Full-stack Dev
-                    </p>
-                    <div>
-                        {/* possible change? bg-gradient-to-r from-cyan-500 to-purple-700 */}
-                        <a href="#contact"><button className='px-6 py-3 w-full sm:w-fit rounded-full mr-4 bg-transparent transition hover:bg-gradient-to-bl from-primary from-30% to-secondary-700 hover:text-white  text-white border border-white mt'>Contacts</button></a>
-                        <Link href="./curriculum/CV.GustavoHenrique.pdf"
-                            target='_blank'
-                            alt="my CV"
-                            rel='noopener noreferrer'
-                        >
-                            <button className='px-1 py-1 w-full sm:w-fit rounded-full mt-2 bg-transparent hover:border-0  hover:bg-gradient-to-bl from-primary from-30% to-secondary-700  '>
-                                <span className='block bg-black hover:bg-zinc-950 rounded-full px-5 py-2'>Download CV</span>
-                            </button>
-                        </Link>
 
+                    <p className="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Christian software developer focused on building clean web products, scalable backends, and practical multi-agent AI automations.
+                    </p>
+
+                    <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a
+                            href="#contact"
+                            className='inline-flex items-center justify-center gap-2 px-6 py-3 w-full sm:w-auto rounded-full bg-white text-zinc-950 font-medium text-sm hover:bg-zinc-200 transition-colors'
+                        >
+                            Get in Touch
+                            <ArrowRightIcon className="h-4 w-4" />
+                        </a>
+
+                        <a
+                            href="/curriculum/CV.GustavoHenrique.pdf"
+                            download="CV_Gustavo_Henrique.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className='inline-flex items-center justify-center gap-2 px-6 py-3 w-full sm:w-auto rounded-full border border-white/15 bg-zinc-900/70 text-zinc-100 font-medium text-sm hover:bg-zinc-800/90 hover:border-primary/50 transition-all'
+                        >
+                            <ArrowDownTrayIcon className="h-4 w-4 text-primary" />
+                            Download CV
+                        </a>
                     </div>
                 </div>
-                {/* separando 5/12 da tela para guardar a imagem */}
-                <div className="col-span-4 place-self-center mt-4 md:mt-16 lg:mt-0 w-[200px] h-[200px] lg:w-[450px] lg:h-[450px] relative">
-                    <Image src="/images\reversed-logo.svg"
-                        alt='logo image'
-                        className='absolute transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2'
-                        width={275}
-                        height={275}
-                    />
-                    {/* <ImageCard src="/images\Gustphoto.jpg" alt="logo Image test" width={700} height={700} /> */}
 
+                <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div className="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-3xl border border-white/10 bg-gradient-to-b from-zinc-900/80 to-zinc-950 flex items-center justify-center shadow-2xl">
+                        <div className="absolute inset-0 rounded-3xl bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.12),transparent_70%)] pointer-events-none" />
+                        <Image
+                            src="/images/reversed-logo.svg"
+                            alt="Gustavo Henrique emblem"
+                            width={180}
+                            height={180}
+                            priority
+                            className="relative z-10 w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 object-contain opacity-95"
+                        />
+                    </div>
                 </div>
             </motion.div>
         </section>
