@@ -1,11 +1,11 @@
 # Gustavo Henrique — Developer & AI Portfolio
 
-Modern, minimalist, and fully JSON-driven developer portfolio built with **Next.js 14 (App Router)**, **React 18**, **Tailwind CSS**, **Framer Motion**, and **Resend**.
+Modern, minimalist, and fully JSON-driven developer portfolio built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS**, **Framer Motion**, and **Resend**.
 
 Designed both as my personal engineering showcase ([Live Portfolio](https://vertex-app.vercel.app)) and as a **modular open-source template** that anyone can fork and customize by editing JSON files—without touching React components.
 
-![Next.js](https://img.shields.io/badge/Next.js_14-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React_18-08080a?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-08080a?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-08080a?style=for-the-badge&logo=tailwindcss&logoColor=38B2AC)
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-08080a?style=for-the-badge&logo=framer&logoColor=white)
 ![Resend](https://img.shields.io/badge/Resend-08080a?style=for-the-badge&logo=resend&logoColor=white)
@@ -57,6 +57,8 @@ Portfolio/
 ```bash
 git clone https://github.com/GustinCode/Portfolio.git
 cd Portfolio
+nvm install
+nvm use
 npm install
 ```
 

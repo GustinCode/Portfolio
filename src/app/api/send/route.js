@@ -63,7 +63,7 @@ export async function POST(req) {
         const { data, error } = await resend.emails.send({
             from: senderAddress,
             to: [recipientEmail],
-            reply_to: email,
+            replyTo: email,
             subject: `[Portfolio] ${subject}`,
             text: `New Portfolio Contact Message\n\nFrom: ${email}\nSubject: ${subject}\n\n${message}`,
             html: `

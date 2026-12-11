@@ -14,14 +14,15 @@ const AchievementSection = () => {
                         <div className='text-white text-3xl sm:text-4xl font-bold tracking-tight flex items-center'>
                             {achievement.prefix}
                             <AnimatedNumbers
-                                includeComma
+                                useThousandsSeparator
                                 animateToNumber={parseInt(achievement.value, 10)}
                                 locale="en-US"
                                 className="text-white text-3xl sm:text-4xl font-bold"
-                                configs={(_, idx) => ({
+                                transitions={(index) => ({
+                                    type: "spring",
                                     mass: 1,
-                                    friction: 100,
-                                    tensions: 140 * (idx + 1)
+                                    damping: 100,
+                                    stiffness: 140 * (index + 1)
                                 })}
                             />
                             {achievement.postfix}
